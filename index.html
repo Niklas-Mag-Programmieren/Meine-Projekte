@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>Niklas Projects</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --panel: rgba(19, 27, 45, .78);
+      --muted: #9aa8bf;
+      --text: #f4f7ff;
+      --blue: #6ea8ff;
+      --green: #63d6a2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 5%, rgba(56, 111, 214, .22), transparent 34rem),
+        radial-gradient(ellipse at 90% 85%, rgba(38, 173, 132, .13), transparent 30rem),
+        var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+    }
+    .wrap { width: min(100%, 980px); }
+    header { text-align: center; margin-bottom: 42px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 13px; border: 1px solid rgba(145, 169, 210, .2);
+      border-radius: 999px; color: #b8c8e3; background: rgba(255,255,255,.035);
+      font-size: 12px; letter-spacing: .13em; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(2.5rem, 7vw, 4.7rem); line-height: 1.02; letter-spacing: -.055em; margin: 20px 0 14px; }
+    h1 span {
+      background: linear-gradient(100deg, #8dbaff, #b3c9ff 48%, #78e2bd);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .intro { color: var(--muted); font-size: clamp(1rem, 2vw, 1.12rem); margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .project {
+      position: relative; overflow: hidden; min-height: 300px; padding: 28px;
+      display: flex; flex-direction: column; align-items: flex-start;
+      border: 1px solid rgba(156, 180, 222, .18); border-radius: 25px;
+      background: linear-gradient(145deg, rgba(25, 37, 61, .92), var(--panel));
+      box-shadow: 0 20px 60px rgba(0,0,0,.24);
+      text-decoration: none; color: inherit;
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .project:hover { transform: translateY(-6px); border-color: rgba(142, 183, 255, .55); box-shadow: 0 26px 70px rgba(0,0,0,.34); }
+    .project::after {
+      content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+      right: -80px; top: -90px; filter: blur(2px); opacity: .16;
+    }
+    .stock::after { background: #68a4ff; }
+    .class::after { background: #5bd6a0; }
+    .icon {
+      width: 62px; height: 62px; display: grid; place-items: center;
+      border-radius: 19px; font-size: 29px; margin-bottom: 25px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1);
+    }
+    .stock .icon { box-shadow: inset 0 0 28px rgba(89,151,255,.18); }
+    .class .icon { box-shadow: inset 0 0 28px rgba(73,210,151,.16); }
+    .tag { color: #a9bad5; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { font-size: 1.75rem; letter-spacing: -.035em; margin: 8px 0 10px; }
+    .desc { color: var(--muted); line-height: 1.6; margin: 0; max-width: 34ch; }
+    .open { margin-top: auto; padding-top: 26px; display: flex; align-items: center; gap: 9px; font-weight: 650; }
+    .stock .open { color: #91baff; }
+    .class .open { color: #7ce0b5; }
+    .arrow { transition: transform .2s ease; }
+    .project:hover .arrow { transform: translateX(5px); }
+    footer { text-align: center; color: #72819b; font-size: 13px; margin-top: 34px; }
+    @media (max-width: 650px) {
+      body { padding: 28px 15px; }
+      header { margin-bottom: 28px; }
+      .grid { grid-template-columns: 1fr; }
+      .project { min-height: 260px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow"><span>✦</span> Meine Projekte</div>
+      <h1>Willkommen bei <span>Niklas.</span></h1>
+      <p class="intro">Zwei Projekte. Ein Ort. Wähle aus, wohin du möchtest.</p>
+    </header>
+
+    <section class="grid" aria-label="Meine Websites">
+      <a class="project stock" href="https://niklas-mag-programmieren.github.io/StockProfit/" target="_blank" rel="noopener noreferrer">
+        <div class="icon" aria-hidden="true">📈</div>
+        <div class="tag">Reselling & Finanzen</div>
+        <h2>StockProfit</h2>
+        <p class="desc">Behalte deine Artikel, Verkäufe und Gewinne im Blick – übersichtlich an einem Ort.</p>
+        <div class="open">Website öffnen <span class="arrow" aria-hidden="true">→</span></div>
+      </a>
+
+      <a class="project class" href="https://niklas-mag-programmieren.github.io/Klassenkasse/" target="_blank" rel="noopener noreferrer">
+        <div class="icon" aria-hidden="true">💶</div>
+        <div class="tag">Organisation</div>
+        <h2>Klassenkasse</h2>
+        <p class="desc">Verwalte Beiträge, Ausgaben und den Überblick über eure Klassenkasse.</p>
+        <div class="open">Website öffnen <span class="arrow" aria-hidden="true">→</span></div>
+      </a>
+    </section>
+
+    <footer>Entwickelt mit ✦ von Niklas</footer>
+  </main>
+</body>
+</html>
